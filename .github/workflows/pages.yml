@@ -165,9 +165,9 @@ jobs:
           mkdir -p "$SITE_DIR/web-flasher"
           python3 -m esptool --chip esp32s3 merge_bin \
             --output "$SITE_DIR/web-flasher/nelo-merged.bin" \
-            --flash-mode keep \
-            --flash-freq keep \
-            --flash-size keep \
+            --flash_mode keep \
+            --flash_freq keep \
+            --flash_size keep \
             0x0 "$BOOTLOADER" \
             0x8000 "$PARTITIONS" \
             0xe000 "$BOOT_APP0" \
