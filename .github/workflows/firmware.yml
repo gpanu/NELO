@@ -1,0 +1,55 @@
+name: Firmware
+
+on:
+  push:
+    paths:
+      - "firmware/**"
+      - ".github/workflows/firmware.yml"
+  pull_request:
+    paths:
+      - "firmware/**"
+      - ".github/workflows/firmware.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install arduino-cli
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Add ESP32 board index
+        run: |
+          arduino-cli config init
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+
+      - name: Install pinned ESP32 core
+        run: arduino-cli core install esp32:esp32@3.3.13
+
+      - name: Install pinned libraries
+        run: |
+          arduino-cli lib install "NimBLE-Arduino@2.6.1"
+          arduino-cli lib install "Adafruit BusIO@1.17.4"
+          arduino-cli lib install --no-deps "Adafruit GFX Library@1.13.0"
+          arduino-cli lib install --no-deps "Adafruit ST7735 and ST7789 Library@1.12.0"
+
+      - name: Compile NELO firmware
+        run: |
+          arduino-cli compile \
+            --fqbn "esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,CDCOnBoot=cdc,PartitionScheme=huge_app" \
+            --output-dir build/firmware \
+            firmware/nelo
+
+      - name: Upload firmware binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: nelo-firmware
+          path: build/firmware/*.bin
+          if-no-files-found: error
