@@ -26,7 +26,7 @@ final class Transcription: ObservableObject {
     func requestPermissions() async -> Bool {
         let speechGranted = await withCheckedContinuation { continuation in
             SFSpeechRecognizer.requestAuthorization { status in
-                continuation.summary(returning: status == .authorized)
+                continuation.resume(returning: status == .authorized)
             }
         }
         guard speechGranted else {
@@ -35,7 +35,7 @@ final class Transcription: ObservableObject {
         }
         let micro = await withCheckedContinuation { continuation in
             AVAudioSession.sharedInstance().requestRecordPermission { granted in
-                continuation.summary(returning: granted)
+                continuation.resume(returning: granted)
             }
         }
         if !micro {
