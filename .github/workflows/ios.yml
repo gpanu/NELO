@@ -1,0 +1,90 @@
+# NELO iOS: build on a GitHub macOS runner (Georges has Windows + iPhone, no Mac).
+# Produces an UNSIGNED NELO.ipa, signed/installed from Windows with
+# AltStore (free Apple account, 7-day renewal). No Apple credentials
+# are used or stored in CI.
+name: iOS
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ios/**"
+      - "firmware/**"
+      - ".github/workflows/ios.yml"
+  pull_request:
+    paths:
+      - "ios/**"
+      - "firmware/**"
+      - ".github/workflows/ios.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          ls /Applications | grep -i xcode || true
+          sudo xcode-select -s /Applications/Xcode.app
+          xcodebuild -version
+
+      - name: Verify firmware/app coherence
+        run: |
+          python3 tools/verify-coherence.py
+          python3 tools/check-english.py
+
+      - name: Run unit tests on simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          data = json.load(sys.stdin)
+          for runtime, devices in data['devices'].items():
+              if 'iOS' not in runtime:
+                  continue
+              for d in devices:
+                  if d.get('isAvailable') and 'iPhone' in d['name']:
+                      print(d['udid']); raise SystemExit
+          raise SystemExit('no available iPhone simulator')
+          ")
+          echo "Simulator UDID: $UDID"
+          xcodebuild test \
+            -project NELO.xcodeproj \
+            -scheme NELO \
+            -destination "platform=iOS Simulator,id=$UDID" \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Build for real iPhone, unsigned
+        run: |
+          xcodebuild build \
+            -project NELO.xcodeproj \
+            -scheme NELO \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }}
+
+      - name: Package unsigned .ipa
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/NELO.app Payload/
+          zip -qry NELO.ipa Payload
+          ls -lh NELO.ipa
+
+      - name: Upload .ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NELO-ipa
+          path: ios/NELO.ipa
+          retention-days: 14
