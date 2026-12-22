@@ -51,6 +51,16 @@ Bluetooth LE (favorites, full catalog, custom text, voice filtering).
   Antigravity then takes over the final phase/deployment with this
   document. Project name NELO and repository https://github.com/gpanu/NELO
   were created by Georges on 2026-12-22.
+- **Status update, 2026-12-22 afternoon (supersedes older "pending"
+  statements below where they conflict):** Phase 1 is pushed, the repo
+  is **public by Georges' decision**, GitHub Pages is enabled (source:
+  GitHub Actions), the web flasher is live at
+  https://gpanu.github.io/NELO/web-flasher/, Firmware CI and Pages CI
+  are green, and Georges flashed the ESP32-S3 himself via Arduino IDE
+  and validated BLE pairing + protocol + M0/M31/X on real hardware
+  ("ça marche"). iOS CI is the only CI not yet green (macOS runner
+  capacity, then one compile fix; see section 11). The `.ipa` is not
+  produced yet and the app is not installed on his iPhone.
 
 ## 2. Georges' decisions, red lines, and working rules
 
@@ -450,6 +460,8 @@ that journal decides v6. Thresholds decided in advance in wave-3 protocol.
 | 2026-12-21 23:22 | **Animations v2 validated** ("annimations beaucoup mieux"). Baseline, never degrade. |
 | 2026-12-21 | Text v3 judged non-uniform/non-ergonomic on hardware. |
 | 2026-12-21 19:11 | Catalog triage final; red/blue fixed accent allowed, no strobe. |
+| 2026-12-22 afternoon | **NELO firmware flashed by Georges himself** via Arduino IDE on his Windows laptop (NimBLE-Arduino 2.6.1 installed by him); TFT showed the pairing screen "APPARIAGE BLE / CONNECTE TON IPHONE" (photo). |
+| 2026-12-22 afternoon | **BLE pairing + protocol validated on real hardware**: iPhone paired via nRF Connect with the TFT passkey; `?` answered `OK ETAT`; `M0` broadcast GROS MERCI on the TFT; `M31` alert and `X` stop work. Georges' words: "ça marche". |
 
 ### Proven off-board only
 
@@ -461,43 +473,49 @@ zero errors. Catalog firmware/app identical by script. iOS logic mirror
 tests. Enclosure clearance STL (simplified). Power and readability
 numbers are calculations, not measurements.
 
-### NEVER tested (frank)
+### NEVER tested (frank, updated 2026-12-22 afternoon)
 
-BLE radio end-to-end (upload v5, iOS pairing, MTU, long write, heap,
-range); iOS app compile/install/pairing/voice on his iPhone; design v4
-verdict on real TFT; every car item (power measurement, socket behavior,
+BLE basics ARE now proven on real hardware (flash, pairing with TFT
+passkey, `?`/`M0`/`M31`/`X`; see table above). Still untested: custom
+text `T:`, brightness `L2`/`L0`, rest `R`, `M43`,
+disconnect-during-broadcast, reconnect-without-code, negotiated MTU,
+long write at MTU 23, free-heap reading, range behind glass/in cabin —
+Georges said on 2026-12-22 that he wants to run these remaining tests
+himself; do not take them from him, just record his results. Also still
+untested: design v4 uniformity/ergonomics verdict and smiley-animation
+verdict from Georges on the real TFT (his to give); iOS app
+compile/install/pairing/voice on his iPhone (`.ipa` not yet produced,
+section 11); every car item (power measurement, socket behavior,
 dimensions, cardboard fit, readability behind tint, road test, crank,
 heat soak); final harness/solder/crimps (do not exist); AltStore renewal
 rhythm in real life; summer/winter endurance. Nothing purchased, nothing
-installed in the car, no push to GitHub yet at Phase 1 delivery.
+installed in the car. The repo IS pushed and public (section 11).
 
 ## 9. Exact next steps — final phase, in order
 
 Do not reorder without a reason recorded. Each step ends with evidence
 (photo, log, journal entry) before the next is declared done.
 
-1. **Repo live**: Georges selects https://github.com/gpanu/NELO for the
-   Muse app (currently 404 to the connector = not selected); push Phase 1;
-   confirm `firmware.yml` and `ios.yml` CI both green; record results in
-   `docs/validation.md` "Phase 1 real compile" section. Then enable
-   GitHub Pages (Settings -> Pages -> Source: **GitHub Actions**), run
-   the `pages.yml` workflow once, and confirm
-   https://gpanu.github.io/NELO/web-flasher/ renders its Connect button
-   in Chrome. Check first: free Pages requires a **public** repo (a
-   private repo needs a paid plan) — repo visibility is Georges'
-   decision, see open questions. The web flasher is the primary
-   minimal-involvement flashing path (section 10); it cannot be
-   live-tested before this step.
-2. **Firmware on hardware**: flash via the web flasher page (primary,
-   section 10 — plug in, Connect, pick port, Install); fallback is the
-   Arduino IDE with NimBLE-Arduino **2.6.1 exactly** and section 10
-   settings. Confirm home
-   screen, buttons K1-K4, brightness cycle, design v4 verdict from Georges
-   on the real TFT. Record COM port behavior and any RST-press need.
-3. **BLE pairing, nRF Connect**: run the 32-step reference test in
-   `docs/ble-protocol.md` verbatim (device name NELO). Record heap, MTU,
-   passkey flow, M0/X/M31/custom text/brightness, disconnect/reconnect.
-   Fix deviations before touching the app.
+1. **Repo live — DONE 2026-12-22**: Phase 1 pushed (cc7d083), repo made
+   **public by Georges' decision**, GitHub Pages enabled (source:
+   GitHub Actions), web flasher live at
+   https://gpanu.github.io/NELO/web-flasher/. Firmware CI green (2m41),
+   Pages CI green after the esptool underscore fix (ff80219, applied by
+   Georges himself — see the workflow-write constraint in section 11).
+   iOS CI not yet green (section 11); getting it green and producing
+   the `.ipa` is the first final-phase task.
+2. **Firmware on hardware — DONE 2026-12-22**: Georges flashed via the
+   Arduino IDE fallback (NimBLE-Arduino **2.6.1 exactly**); pairing
+   screen shown. Still his to give: design v4 uniformity/ergonomics
+   verdict and smiley-animation verdict on the real TFT; buttons K1-K4
+   and brightness cycle confirmation on the NELO build.
+3. **BLE pairing, nRF Connect — CORE DONE 2026-12-22**: paired with TFT
+   passkey, `?` -> `OK ETAT`, `M0` = GROS MERCI, `M31` and `X` work
+   ("ça marche"). Remaining protocol tests Georges wants to run
+   himself: custom text `T:`, brightness `L2`/`L0`, rest `R`, `M43`,
+   disconnect-during-broadcast, reconnect-without-code. Record his
+   results plus heap/MTU if he reads them; fix deviations before
+   touching the app.
 4. **iOS app installed**: cloud-build `.ipa`, AltStore install from
    Windows (section 10), pair from the app, run catalog/favorites/STOP/
    custom text/brightness, then voice in a parked car. Georges enters his
@@ -536,21 +554,22 @@ line. Fresh PowerShell window after any winget install.
 
 Georges' Windows laptop is paired with the assistant but offers **no
 computer control and no file access**: nobody can drive his Arduino IDE
-for him, so flashing must not depend on the IDE. The web flasher is the
-primary path; the IDE procedure below is the fallback. Full detail:
-`docs/flashing.md`.
+for him. The web flasher is live (2026-12-22) and is the primary path
+for future versions; Georges used the IDE fallback for the first flash.
+Full detail: `docs/flashing.md`.
 
 How it works: `.github/workflows/pages.yml` compiles the pinned
 firmware profile, merges bootloader/partitions/boot_app0/application
 into one `nelo-merged.bin`, and deploys `web-flasher/` (ESP Web Tools
 page + manifest, ESP32-S3, erase prompt on, Improv off) to GitHub
-Pages. One-time enablement after push: Settings -> Pages -> Source:
-GitHub Actions, then run the workflow once. Free Pages needs a public
-repo — check plan/visibility with Georges before assuming (open
-questions). No secrets in the workflow; the merged binary is a build
-artifact, never committed. Frank: untestable live until push + Pages;
-Web Serial needs the https Pages URL (never `file://`) and Chrome/Edge
-on Windows — Safari and the iPhone have no Web Serial.
+Pages. Enablement DONE 2026-12-22: repo public by Georges' decision,
+Pages source = GitHub Actions, Pages CI green (2m24 re-run), flasher
+live at https://gpanu.github.io/NELO/web-flasher/. No secrets in the
+workflow; the merged binary is a build artifact, never committed. Web
+Serial needs the https Pages URL (never `file://`) and Chrome/Edge on
+Windows — Safari and the iPhone have no Web Serial. The page itself
+has not yet been used to flash his board (first flash was Arduino
+IDE); first web-flasher use is still to be validated.
 
 Georges' exact gestures:
 
@@ -583,10 +602,10 @@ Georges' exact gestures:
 
 Facts verified 2026-12-22. Free path first.
 
-1. Push to GitHub; `ios.yml` (macOS runner) builds unsigned `.ipa`
-   artifact, simulator tests first, no Apple ID in CI. Private repo about
-   193 macOS minutes/month included; public unlimited. First build about
-   5-15 min. On failure, copy the full Actions log (especially `error:`
+1. `ios.yml` (macOS runner) builds the unsigned `.ipa` artifact,
+   simulator tests first, no Apple ID in CI. Repo is public, so macOS
+   minutes are unlimited but runner capacity queues are real (section
+   11). On failure, copy the full Actions log (especially `error:`
    lines) to the assistant — that is how it gets fixed without a Mac.
 2. Download `PanneauAudi-ipa`/NELO `.ipa` artifact on Windows, unzip.
 3. One-time AltStore setup: iTunes from Microsoft Store (official
@@ -619,15 +638,35 @@ Facts verified 2026-12-22. Free path first.
 ## 11. Repository / CI setup
 
 - Repo: https://github.com/gpanu/NELO (Georges created it 2026-12-22).
-  At Phase 1 delivery: built locally ready to push, **no push yet**, repo
-  returns 404 to the Muse connector = not selected for the Muse app.
-  Selection is Georges' step; ask him directly, one question.
+  **Pushed and PUBLIC since 2026-12-22, by Georges' decision** (free
+  GitHub Pages requires public; he chose public over paid/private).
+  GitHub Pages enabled, source GitHub Actions; flasher live at
+  https://gpanu.github.io/NELO/web-flasher/. Catalog, this handoff and
+  the firmware binary are therefore world-readable/downloadable — keep
+  secrets and personal data out, always.
+- **CI state, 2026-12-22 afternoon**: Firmware #1 green (2m41). Pages:
+  #1 failed at the esptool merge step (`--flash-mode` dashes rejected by
+  esptool 4.9.0, underscores required); Georges applied the 3-option fix
+  himself (ff80219); re-run green (2m24, deploy included). iOS: attempt
+  1 never acquired a macOS runner (GitHub capacity, infra, no step ran);
+  attempt 2 reached compilation and failed on
+  `continuation.summary` (must be `resume`) in
+  `ios/NELO/Voice/Transcription.swift`, fixed and pushed as eaea3e6;
+  iOS #2 queued since 13:41 EST waiting for a macOS runner. `.ipa` not
+  yet produced; app not installed on his iPhone; AltStore path is
+  section 10.
+- **Workflow-write constraint (proven 2026-12-22)**: the Muse GitHub
+  app cannot write `.github/workflows/` (403 "Resource not accessible
+  by integration", proven twice). Any workflow creation/change needs
+  Georges to paste the file content himself in the GitHub web editor;
+  loading the exact content into his paired HOME-PC clipboard works and
+  keeps his effort to paste + commit, one file at a time. Non-workflow
+  files push normally via the connector.
 - Layout: `firmware/nelo/nelo.ino` + headers; `ios/` SwiftUI app;
   `web-flasher/` ESP Web Tools page + manifest (primary flashing path,
   section 10); `.github/workflows/firmware.yml` + `ios.yml` +
-  `pages.yml` (build, merge, deploy flasher to GitHub Pages; enable
-  Pages with source GitHub Actions after push; free Pages requires a
-  public repo — Georges decides visibility); `docs/` including
+  `pages.yml` (build, merge, deploy flasher to GitHub Pages — enabled
+  and green 2026-12-22); `docs/` including
   `docs/flashing.md`; this handoff; `README.md`; `LICENSE.md`
   placeholder; `.gitignore` covering Arduino/PlatformIO, Xcode, macOS,
   Windows, secrets.
@@ -670,30 +709,31 @@ harness before regular use).
 5. Tools owned outside inventory: soldering iron, multimeter, crimp tool,
    caliper, printer access (enclosed?) — before any buy list.
 6. AltStore 7-day renewal vs TestFlight 99 USD/year?
-7. Repo selection for the Muse app (404 until he selects NELO).
-8. Voice mode confirmation: hybrid similarity-first as built, or another
+7. Voice mode confirmation: hybrid similarity-first as built, or another
    mode? Auto-send on/off and confidence bar?
-9. Harness option A (solder) vs B (JST locking, recommended)?
-10. Enclosure color: all matte black, or light-grey top/visor for heat?
-11. Bigger screen later / LED complement: still wanted after readability
+8. Harness option A (solder) vs B (JST locking, recommended)?
+9. Enclosure color: all matte black, or light-grey top/visor for heat?
+10. Bigger screen later / LED complement: still wanted after readability
     results?
-12. GitHub Pages for the web flasher: free Pages requires a public repo
-    (private needs a paid plan). Make NELO public (catalog + handoff
-    world-readable, firmware binary downloadable), pay for a plan, or
-    stay private and flash via the Arduino IDE fallback? Check current
-    plan/visibility at enablement; do not assume.
+(Resolved 2026-12-22, do not re-ask: repo visibility = public by
+Georges' decision, Pages enabled, flasher live; repo selected/pushed.)
 
 ## 13. Definition of done — final phase
 
 The final phase is done when all of the following are evidenced, not
 asserted:
 
-- [ ] Repo pushed, selected, both CI workflows green, compile evidence
-      recorded in `docs/validation.md`.
-- [ ] Firmware uploaded on Georges' board; home/buttons/brightness work;
-      design v4 verdict recorded from Georges on the real TFT.
-- [ ] BLE pairing proven with nRF Connect (32-step test) and from the iOS
-      app; heap/MTU recorded; disconnect/reconnect clean; buttons master
+- [x] Repo pushed and public, Pages enabled, flasher live; Firmware and
+      Pages CI green (2026-12-22). iOS CI green still pending (runner
+      queue after eaea3e6 fix).
+- [x] Firmware uploaded on Georges' board by Georges (Arduino IDE,
+      2026-12-22); pairing screen shown. Still open: home/buttons/
+      brightness confirmation and design v4 + smiley verdicts from
+      Georges on the real TFT.
+- [ ] BLE pairing proven with nRF Connect — core done 2026-12-22
+      (passkey, `?`, `M0`, `M31`, `X`); remaining protocol tests are
+      Georges' to run himself (section 9 step 3); pairing from the iOS
+      app, heap/MTU, disconnect/reconnect still open; buttons master
       throughout.
 - [ ] iOS app installed on Georges' iPhone, paired, favorites/popular/
       STOP/custom text/voice used parked; renewal path proven once

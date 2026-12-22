@@ -16,6 +16,24 @@ Nothing is declared good without a reported result.
 | 2026-12-21 23:22 | **Animations v2 validated by Georges on his TFT**: continuous animation about 50 fps + double buffering. His words: "annimations beaucoup mieux" | Georges' verdict on hardware. This is the baseline: never degrade |
 | 2026-12-21 | Text design v3 judged by Georges on hardware: non-uniform, non-ergonomic | Georges' verdict; drove the v4 strict-grid redesign |
 | 2026-12-21 19:11 | Catalog final triage by Georges, by number: 19 keep, 19 reject, 4 modifications, red/blue fixed accent allowed, no strobe | Georges' triage; catalog frozen as M0-M43 (44 with the home/urgent structure as shipped) |
+| 2026-12-22 afternoon | **NELO firmware flashed by Georges himself** via Arduino IDE (NimBLE-Arduino 2.6.1 installed by him); TFT showed pairing screen "APPARIAGE BLE / CONNECTE TON IPHONE" | Georges' photo |
+| 2026-12-22 afternoon | **BLE pairing + protocol on real hardware**: iPhone paired via nRF Connect with TFT passkey; `?` -> `OK ETAT`; `M0` broadcast GROS MERCI; `M31` alert and `X` stop work | Georges' screenshots + report, his words: "ça marche" |
+
+## CI / deployment evidence (2026-12-22 afternoon)
+
+Repo https://github.com/gpanu/NELO is **public by Georges' decision**;
+GitHub Pages enabled (source: GitHub Actions); web flasher live at
+https://gpanu.github.io/NELO/web-flasher/ (not yet used to flash his
+board — first flash was Arduino IDE).
+
+| Workflow | Result |
+|---|---|
+| Firmware #1 | **Green**, 2m41 |
+| Pages #1 | Red at esptool merge: `--flash-mode` dashes rejected by esptool 4.9.0, underscores required. Georges applied the 3-option fix himself (ff80219) — the Muse GitHub app cannot write `.github/workflows/` (403, proven twice); workflow changes need Georges to paste (HOME-PC clipboard works) |
+| Pages re-run | **Green**, 2m24, deploy included |
+| iOS attempt 1 | No macOS runner acquired (GitHub capacity, infra; no step ran) |
+| iOS attempt 2 | Compile error `continuation.summary` (must be `resume`) in `ios/NELO/Voice/Transcription.swift`; fixed and pushed as eaea3e6 |
+| iOS #2 | Queued since 13:41 EST waiting for a macOS runner; `.ipa` not yet produced, app not installed on his iPhone |
 
 ## Proven off-board (simulation / QA harness / script)
 
@@ -41,15 +59,18 @@ harness and record the fresh count rather than quoting either number.
 
 ## Never tested — frank list
 
-- BLE radio on Georges' board: no upload of v5 confirmed, no real iOS
-  pairing, no negotiated MTU, no long write at MTU 23, no free-heap
-  reading after connection, no range test behind glass or in the cabin.
-- iOS app: never compiled on a Mac (first GitHub Actions run unproven),
-  never installed via AltStore, never paired, voice recognition never run
-  on Georges' iPhone. Installation deferred by Georges ("Je ferai ça
-  après", 2026-12-22).
-- Design v4 on the real TFT: delivered around midnight 2026-12-22, no
-  verdict from Georges recorded yet (v3 was judged; v4 was not).
+- BLE beyond the core proven 2026-12-22 (flash, passkey pairing, `?`,
+  `M0`, `M31`, `X`): custom text `T:`, brightness `L2`/`L0`, rest `R`,
+  `M43`, disconnect-during-broadcast, reconnect-without-code — Georges
+  wants to run these himself; record his results. Also untested:
+  negotiated MTU, long write at MTU 23, free-heap reading, range behind
+  glass or in the cabin.
+- iOS app: CI not yet green (runner queue after the eaea3e6 compile
+  fix), `.ipa` not yet produced, never installed via AltStore, never
+  paired from the app, voice recognition never run on Georges' iPhone.
+- Design v4 uniformity/ergonomics verdict and smiley-animation verdict
+  on the real TFT: Georges' to give, not yet recorded (v3 was judged;
+  v4 was not).
 - Car: no power measurement, no socket behavior check, no enclosure
   dimension measured, no cardboard prototype fitted, no readability test
   behind tinted glass, no road test, no crank-dip observation, no heat
@@ -63,8 +84,10 @@ harness and record the fresh count rather than quoting either number.
 
 Real local compile performed 2026-12-22 in the project VM
 (Linux x86_64); full evidence in `firmware/BUILD_EVIDENCE.md`.
-Compile proof only: nothing was flashed, and the BLE radio path
-has never run on real hardware yet.
+Since then (2026-12-22 afternoon): Firmware CI green on GitHub
+(2m41), Pages CI green with the merged binary deployed, and Georges
+flashed the board himself via Arduino IDE and validated BLE pairing
+and core protocol on real hardware (table above).
 
 | Component | Version |
 |---|---|
@@ -101,11 +124,11 @@ in the official indexes. The profile file
 (`firmware/nelo/sketch.yaml`, profile `nelo`, no
 `default_profile`) parses and its libraries resolve, but a full
 profile-mode compile is **not proven** in that VM; the equivalent
-explicit-FQBN compile above (same pinned versions) is green. The
-first GitHub Actions runs (firmware, iOS, Pages) and the Arduino
-IDE build on Windows are still unproven. No commit hash is
-recorded because the repository had not been committed yet at
-compile time.
+explicit-FQBN compile above (same pinned versions) is green.
+Update 2026-12-22 afternoon: GitHub Actions Firmware and Pages runs
+are green, and the Arduino IDE build on Georges' Windows laptop
+compiled and flashed successfully; iOS CI is still pending a macOS
+runner after the eaea3e6 fix (see CI table above).
 
 Independent QA re-check (2026-12-22, adversarial integration pass):
 the repository was copied clean to a scratch directory and
