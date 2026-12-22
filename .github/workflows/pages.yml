@@ -1,0 +1,215 @@
+# NELO web flasher: build the firmware, merge it into a single binary,
+# and publish the ESP Web Tools page to GitHub Pages.
+#
+# Result (once Pages is enabled with source "GitHub Actions"):
+#   https://gpanu.github.io/NELO/web-flasher/
+#
+# Georges' only gestures: plug the ESP32 in, open that page in Chrome,
+# click Connect, pick the port, click Install. See docs/flashing.md.
+#
+# No secrets are used. The firmware build is the same pinned build as
+# firmware.yml (arduino-cli profile in firmware/nelo/sketch.yaml).
+
+name: Pages (web flasher)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "firmware/**"
+      - "web-flasher/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+# Least privilege: read the repo, publish to Pages, mint the OIDC token
+# the deploy-pages action requires.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One Pages deployment at a time; never cancel a deploy mid-flight.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # Profile name from firmware/nelo/sketch.yaml (profiles: nelo;
+  # no default_profile, on purpose). If the profile is renamed,
+  # change it here only.
+  FIRMWARE_PROFILE: nelo
+  # Fallback used only if no sketch.yaml exists at all. Must stay in
+  # sync with firmware.yml and firmware/README.md board settings:
+  # ESP32-S3, 16 MB flash, OPI PSRAM, USB CDC on boot, Huge APP.
+  FIRMWARE_FQBN: "esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,CDCOnBoot=cdc,PartitionScheme=huge_app"
+  SKETCH_DIR: firmware/nelo
+  BUILD_DIR: build/firmware
+  SITE_DIR: site
+
+jobs:
+  build:
+    name: Build firmware and stage site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install arduino-cli
+        uses: arduino/setup-arduino-cli@v2
+
+      # arduino-cli only reads a profile from sketch.yaml inside the
+      # sketch folder, which is where the repo keeps it
+      # (firmware/nelo/sketch.yaml), so this step is normally a no-op
+      # check. The firmware/sketch.yaml copy branch is kept only as a
+      # tolerance for a future move.
+      - name: Stage sketch profile
+        id: profile
+        run: |
+          set -euo pipefail
+          if [ -f "$SKETCH_DIR/sketch.yaml" ]; then
+            echo "sketch.yaml already in $SKETCH_DIR"
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          elif [ -f firmware/sketch.yaml ]; then
+            cp firmware/sketch.yaml "$SKETCH_DIR/sketch.yaml"
+            echo "Copied firmware/sketch.yaml into $SKETCH_DIR for the profile build"
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No sketch.yaml found; will use the FQBN fallback"
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Profile build: arduino-cli downloads the pinned platform
+      # (esp32 core 3.3.13) and libraries (NimBLE-Arduino 2.6.1,
+      # Adafruit GFX/ST7735) declared in sketch.yaml on first use.
+      - name: Compile firmware (pinned profile)
+        if: steps.profile.outputs.present == 'true'
+        run: |
+          arduino-cli compile \
+            --profile "$FIRMWARE_PROFILE" \
+            --output-dir "$BUILD_DIR" \
+            "$SKETCH_DIR"
+
+      # Fallback only when there is no profile file at all: install the
+      # same pinned core/libraries as firmware.yml, compile by FQBN.
+      # A profile that exists but fails must fail loudly, never fall
+      # back silently to a different build.
+      - name: Compile firmware (FQBN fallback, no profile file)
+        if: steps.profile.outputs.present != 'true'
+        run: |
+          set -euo pipefail
+          arduino-cli config init
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32@3.3.13
+          arduino-cli lib install "NimBLE-Arduino@2.6.1"
+          arduino-cli lib install "Adafruit BusIO@1.17.4"
+          arduino-cli lib install --no-deps "Adafruit GFX Library@1.13.0"
+          arduino-cli lib install --no-deps "Adafruit ST7735 and ST7789 Library@1.12.0"
+          arduino-cli compile \
+            --fqbn "$FIRMWARE_FQBN" \
+            --output-dir "$BUILD_DIR" \
+            "$SKETCH_DIR"
+
+      - name: Install esptool (pinned)
+        run: python3 -m pip install "esptool==4.9.0"
+
+      # ESP32-S3 flash layout: bootloader 0x0, partition table 0x8000,
+      # boot_app0 0xe000, application 0x10000. Merging into one binary
+      # at offset 0 is what web-flasher/manifest.json expects
+      # (nelo-merged.bin). --flash-*-keep preserves the header values
+      # the Arduino build already chose (mode, frequency, 16 MB size).
+      # COORDINATOR ALIGNMENT: output names below follow the Arduino
+      # ESP32 convention (<sketch>.ino.bin etc.) in --output-dir; the
+      # find patterns tolerate renames, and the step fails loudly,
+      # listing the build directory, if any part is missing.
+      - name: Merge firmware into a single binary
+        run: |
+          set -euo pipefail
+          echo "Build outputs:"
+          ls -la "$BUILD_DIR"
+
+          find_one() {
+            # $1 = description, rest = find name patterns
+            local desc="$1"; shift
+            local found=""
+            for pattern in "$@"; do
+              found="$(find "$BUILD_DIR" -maxdepth 2 -name "$pattern" | sort | head -n 1)"
+              [ -n "$found" ] && break
+            done
+            if [ -z "$found" ]; then
+              echo "::error::Missing build output: $desc (patterns: $*)"
+              exit 1
+            fi
+            echo "$found"
+          }
+
+          BOOTLOADER="$(find_one bootloader '*.ino.bootloader.bin' 'bootloader.bin')"
+          PARTITIONS="$(find_one 'partition table' '*.ino.partitions.bin' 'partitions.bin')"
+          APP="$(find_one application '*.ino.bin')"
+          # boot_app0.bin is copied to the output dir by recent cores;
+          # otherwise take it from the installed ESP32 platform.
+          BOOT_APP0="$(find "$BUILD_DIR" -maxdepth 2 -name 'boot_app0.bin' | sort | head -n 1)"
+          if [ -z "$BOOT_APP0" ]; then
+            BOOT_APP0="$(find "$HOME/.arduino15" -path '*esp32*' -name 'boot_app0.bin' 2>/dev/null | sort | head -n 1)"
+          fi
+          if [ -z "$BOOT_APP0" ]; then
+            echo "::error::Missing build output: boot_app0.bin"
+            exit 1
+          fi
+
+          echo "bootloader : $BOOTLOADER"
+          echo "partitions : $PARTITIONS"
+          echo "boot_app0  : $BOOT_APP0"
+          echo "application: $APP"
+
+          mkdir -p "$SITE_DIR/web-flasher"
+          python3 -m esptool --chip esp32s3 merge_bin \
+            --output "$SITE_DIR/web-flasher/nelo-merged.bin" \
+            --flash-mode keep \
+            --flash-freq keep \
+            --flash-size keep \
+            0x0 "$BOOTLOADER" \
+            0x8000 "$PARTITIONS" \
+            0xe000 "$BOOT_APP0" \
+            0x10000 "$APP"
+          ls -la "$SITE_DIR/web-flasher/nelo-merged.bin"
+
+      - name: Stage site (flasher page + root redirect)
+        run: |
+          set -euo pipefail
+          cp web-flasher/index.html web-flasher/manifest.json "$SITE_DIR/web-flasher/"
+          cat > "$SITE_DIR/index.html" <<'HTML'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <title>NELO</title>
+            <meta http-equiv="refresh" content="0; url=web-flasher/">
+            <link rel="canonical" href="web-flasher/">
+          </head>
+          <body>
+            <p><a href="web-flasher/">Open the NELO firmware installer</a></p>
+          </body>
+          </html>
+          HTML
+          find "$SITE_DIR" -type f | sort
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
