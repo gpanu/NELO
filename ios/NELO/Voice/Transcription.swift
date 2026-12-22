@@ -94,7 +94,7 @@ final class Transcription: ObservableObject {
                 }
             }
         } catch {
-            error = "Micro impossible à démarrer : \(error.localizedDescription)"
+            self.error = "Micro impossible à démarrer : \(error.localizedDescription)"
             stop()
         }
     }
