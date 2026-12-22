@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NELO — Install firmware</title>
+  <meta name="description" content="Install the NELO firmware on the ESP32-S3 panel straight from Chrome or Edge. No software to install.">
+  <!-- ESP Web Tools (official web component, ESPHome project), pinned major v10.
+       Web Serial requires a secure context: this page works over https
+       (GitHub Pages) or http://localhost, never from file://. -->
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #101418;
+      --card: #1a2129;
+      --text: #f2f5f8;
+      --muted: #a9b6c2;
+      --accent: #ffb02e;
+      --accent-text: #1a1206;
+      --border: #2c3742;
+      --danger: #ff6b5e;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f6f8;
+        --card: #ffffff;
+        --text: #141a20;
+        --muted: #55636f;
+        --accent: #d98a00;
+        --accent-text: #ffffff;
+        --border: #d8e0e7;
+        --danger: #c93a2e;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+    .dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex: none;
+    }
+    h1 {
+      font-size: 2.4rem;
+      letter-spacing: 0.14em;
+      margin: 0;
+    }
+    .tagline { color: var(--muted); margin: 4px 0 28px; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    h2 { font-size: 1.1rem; margin: 0 0 12px; }
+    ol.steps { margin: 0; padding-left: 1.4em; }
+    ol.steps li { margin: 8px 0; }
+    .connect { text-align: center; padding: 28px 24px; }
+    esp-web-install-button {
+      --esp-tools-button-color: var(--accent-text);
+      --esp-tools-button-background-color: var(--accent);
+      --esp-tools-button-border-radius: 999px;
+    }
+    .connect .hint { color: var(--muted); font-size: 0.92rem; margin: 14px 0 0; }
+    .safety { border-left: 5px solid var(--danger); }
+    .safety strong { color: var(--danger); }
+    table { border-collapse: collapse; width: 100%; }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 8px 10px 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    footer { color: var(--muted); font-size: 0.9rem; text-align: center; }
+    code {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.95em;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <h1>NELO</h1>
+    </div>
+    <p class="tagline">Install the panel firmware from your browser. No software to install, nothing to configure.</p>
+
+    <section aria-labelledby="steps-title">
+      <h2 id="steps-title">Five steps, about two minutes</h2>
+      <ol class="steps">
+        <li>Plug the ESP32 into this computer with a USB-C cable.</li>
+        <li>Click <strong>Connect</strong> below.</li>
+        <li>Pick the ESP32 port in the list Chrome shows you, then click <strong>Connect</strong> in that list.</li>
+        <li>Click <strong>Install NELO</strong> and confirm. If asked about erasing, choose erase for a clean install.</li>
+        <li>Wait until it says the installation is complete. Done — the panel restarts on its own and shows its home screen.</li>
+      </ol>
+    </section>
+
+    <section class="connect" aria-label="Connect and install">
+      <esp-web-install-button manifest="manifest.json">
+        <button slot="activate">Connect</button>
+        <span slot="unsupported">
+          This browser cannot flash the panel. Open this page in
+          <strong>Chrome</strong> or <strong>Edge</strong> on a computer —
+          Web Serial does not exist in Safari or on the iPhone.
+        </span>
+        <span slot="not-allowed">
+          This page must be opened over <strong>https</strong> to flash.
+          Use the published NELO page, not a local file copy.
+        </span>
+      </esp-web-install-button>
+      <p class="hint">Board: ESP32-S3-DevKitC-1 N16R8. The firmware is built automatically from the NELO repository; this page always installs the latest build from <code>main</code>.</p>
+    </section>
+
+    <section class="safety" aria-labelledby="safety-title">
+      <h2 id="safety-title">Before you plug in — one safety check</h2>
+      <p>
+        The display power wire must be on <strong>3V3, never 5V</strong>.
+        Check out loud: TFT VCC = 3V3, TFT GND = GND, and the 5V pin stays
+        empty. Flashing does not change the wiring, but plugging in USB
+        powers the board, so the check comes first.
+      </p>
+    </section>
+
+    <section aria-labelledby="trouble-title">
+      <h2 id="trouble-title">If something does not work</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Problem</th><th scope="col">What to do</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>No port appears in the list</td>
+            <td>
+              The board has two USB-C ports: one labelled <strong>USB</strong>
+              (native USB) and one labelled <strong>UART</strong> (serial
+              bridge). Unplug and try the other port — use whichever one
+              shows up. Also try another USB-C cable: some cables only carry
+              power, no data.
+            </td>
+          </tr>
+          <tr>
+            <td>Still no port, or connection fails</td>
+            <td>
+              Hold the <strong>BOOT</strong> button on the board while
+              plugging in the cable, keep holding it for two seconds after
+              plugging in, then release and click Connect again. This forces
+              the board into flashing mode.
+            </td>
+          </tr>
+          <tr>
+            <td>Port is listed but busy / access denied</td>
+            <td>
+              Close the Arduino IDE and any serial monitor — only one program
+              can hold the port at a time. Then click Connect again.
+            </td>
+          </tr>
+          <tr>
+            <td>Button says the browser is unsupported</td>
+            <td>
+              Use <strong>Chrome or Edge on Windows</strong>. Firefox, Safari
+              and every iPhone browser lack Web Serial, so flashing from the
+              phone is impossible.
+            </td>
+          </tr>
+          <tr>
+            <td>Install finished but the screen stays white or blue</td>
+            <td>
+              Press the <strong>RST</strong> button on the board once. The
+              board can stay in flashing mode after an install; RST restarts
+              it into the NELO firmware.
+            </td>
+          </tr>
+          <tr>
+            <td>Wrong port picked, or install interrupted</td>
+            <td>
+              Nothing is broken: unplug, plug back in, and run the five steps
+              again. A fresh install with erase fixes a half-written board.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      NELO Phase 1 · ESP32-S3 · Flashing runs entirely in your browser over
+      Web Serial; no data leaves this computer.
+    </footer>
+  </main>
+</body>
+</html>

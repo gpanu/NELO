@@ -1,0 +1,363 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+		0108627834945BB8C24208DF /* NELOApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73CF39DF56C8AD129A95BCB9 /* NELOApp.swift */; };
+		E471578A0ABC87BC38B5236F /* PanelBLE.swift in Sources */ = {isa = PBXBuildFile; fileRef = B25346A4B24DF767B3753E2B /* PanelBLE.swift */; };
+		CAC0513F30EBB06C2B79EB8F /* BLEProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16A37A1EE234D6CFEBD5CD71 /* BLEProtocol.swift */; };
+		91D1F941505BECCDEA44007B /* Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18E9A1B02AEFC29F40D377FE /* Catalog.swift */; };
+		D2BF782C7A00FEBC3677AF1A /* TFTPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BE7A73E211239C88B3A35DB /* TFTPreview.swift */; };
+		F64BEC5271FCB10D04794836 /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D81AD5B3FC34F34CDD2DCB3 /* Design.swift */; };
+		BFF4E574BCAE402608699D61 /* SmileyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4A0F8337F1FD88DC1644066 /* SmileyView.swift */; };
+		949ECB304F70F27400D0C986 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1F107B2C0CE507D84D5631D /* Store.swift */; };
+		B73803094F693D288052DE1B /* Normalization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C8BE0765DEA475B4B5A6221 /* Normalization.swift */; };
+		26046812151D9783CD7E106D /* Similarity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2413E79FD17781B137A34468 /* Similarity.swift */; };
+		290F658AEAB4049D044EC3C7 /* Transcription.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4BF09C3B5AAB1055108AB39 /* Transcription.swift */; };
+		3544D2C94A1CEC871DE9F9AF /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34D9272023585B39EE0C659D /* Components.swift */; };
+		478AF624913A786EC36ACA1E /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88CFC06A805C0D38C5C546FB /* HomeView.swift */; };
+		62B967E18DCD97B5251BB9E4 /* MessagesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95A5BD4FF5A6D2BCBB8FC4B4 /* MessagesView.swift */; };
+		7102754B25D888539D8451D6 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 527AFCA348E3BEBB5902C890 /* SettingsView.swift */; };
+		213248B7A8E6276A71661DF8 /* SmileysView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC35ACD7A9045E77EC624C27 /* SmileysView.swift */; };
+		CB2BD09B39BA7B84E04E92B4 /* VoiceTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAB062E7E359965AB46EAB5E /* VoiceTextView.swift */; };
+		88A4CD3B040004CFD149A08E /* LogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D036EE78EE736D47ACE3B45 /* LogicTests.swift */; };
+		BF8360915DA30A47EB20588B /* NELO.app in Embed */ = {isa = PBXBuildFile; fileRef = 40426B70DAD31662C3FD5FFC /* NELO.app */; };
+
+		73CF39DF56C8AD129A95BCB9 /* NELOApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/NELOApp.swift; sourceTree = "<group>"; };
+		B25346A4B24DF767B3753E2B /* PanelBLE.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BLE/PanelBLE.swift; sourceTree = "<group>"; };
+		16A37A1EE234D6CFEBD5CD71 /* BLEProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BLE/BLEProtocol.swift; sourceTree = "<group>"; };
+		18E9A1B02AEFC29F40D377FE /* Catalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Catalog/Catalog.swift; sourceTree = "<group>"; };
+		9BE7A73E211239C88B3A35DB /* TFTPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design/TFTPreview.swift; sourceTree = "<group>"; };
+		5D81AD5B3FC34F34CDD2DCB3 /* Design.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design/Design.swift; sourceTree = "<group>"; };
+		F4A0F8337F1FD88DC1644066 /* SmileyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design/SmileyView.swift; sourceTree = "<group>"; };
+		D1F107B2C0CE507D84D5631D /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logic/Store.swift; sourceTree = "<group>"; };
+		6C8BE0765DEA475B4B5A6221 /* Normalization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logic/Normalization.swift; sourceTree = "<group>"; };
+		2413E79FD17781B137A34468 /* Similarity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logic/Similarity.swift; sourceTree = "<group>"; };
+		C4BF09C3B5AAB1055108AB39 /* Transcription.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Voice/Transcription.swift; sourceTree = "<group>"; };
+		34D9272023585B39EE0C659D /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Components.swift; sourceTree = "<group>"; };
+		88CFC06A805C0D38C5C546FB /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/HomeView.swift; sourceTree = "<group>"; };
+		95A5BD4FF5A6D2BCBB8FC4B4 /* MessagesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/MessagesView.swift; sourceTree = "<group>"; };
+		527AFCA348E3BEBB5902C890 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/SettingsView.swift; sourceTree = "<group>"; };
+		EC35ACD7A9045E77EC624C27 /* SmileysView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/SmileysView.swift; sourceTree = "<group>"; };
+		BAB062E7E359965AB46EAB5E /* VoiceTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/VoiceTextView.swift; sourceTree = "<group>"; };
+		5D036EE78EE736D47ACE3B45 /* LogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogicTests.swift; sourceTree = "<group>"; };
+		D80B0F04555611D3FFDCE40B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		8521C9667641FFA98FC7831B /* NELO.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NELO.entitlements; sourceTree = "<group>"; };
+		40426B70DAD31662C3FD5FFC /* NELO.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NELO.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		85089AAA964342ACBDA06E55 /* NELOTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NELOTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+
+		E503B88588DB8CA2F5F9AD82 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		265B72C5D0F960412D3F2590 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		866C0985E67E4B39FCF4B411 = {
+			isa = PBXGroup;
+			children = (
+				03E037C77CBBF48694762A3E /* NELO */,
+				FF08584DD0029647AF580330 /* NELOTests */,
+				069145BC26A5B22B165A3EE0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		03E037C77CBBF48694762A3E /* NELO */ = {
+			isa = PBXGroup;
+			children = (
+				73CF39DF56C8AD129A95BCB9 /* NELOApp.swift */,
+				B25346A4B24DF767B3753E2B /* PanelBLE.swift */,
+				16A37A1EE234D6CFEBD5CD71 /* BLEProtocol.swift */,
+				18E9A1B02AEFC29F40D377FE /* Catalog.swift */,
+				9BE7A73E211239C88B3A35DB /* TFTPreview.swift */,
+				5D81AD5B3FC34F34CDD2DCB3 /* Design.swift */,
+				F4A0F8337F1FD88DC1644066 /* SmileyView.swift */,
+				D1F107B2C0CE507D84D5631D /* Store.swift */,
+				6C8BE0765DEA475B4B5A6221 /* Normalization.swift */,
+				2413E79FD17781B137A34468 /* Similarity.swift */,
+				C4BF09C3B5AAB1055108AB39 /* Transcription.swift */,
+				34D9272023585B39EE0C659D /* Components.swift */,
+				88CFC06A805C0D38C5C546FB /* HomeView.swift */,
+				95A5BD4FF5A6D2BCBB8FC4B4 /* MessagesView.swift */,
+				527AFCA348E3BEBB5902C890 /* SettingsView.swift */,
+				EC35ACD7A9045E77EC624C27 /* SmileysView.swift */,
+				BAB062E7E359965AB46EAB5E /* VoiceTextView.swift */,
+				D80B0F04555611D3FFDCE40B /* Info.plist */,
+				8521C9667641FFA98FC7831B /* NELO.entitlements */,
+			);
+			path = NELO;
+			sourceTree = "<group>";
+		};
+		FF08584DD0029647AF580330 /* NELOTests */ = {
+			isa = PBXGroup;
+			children = (
+				5D036EE78EE736D47ACE3B45 /* LogicTests.swift */,
+			);
+			path = NELOTests;
+			sourceTree = "<group>";
+		};
+		069145BC26A5B22B165A3EE0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				40426B70DAD31662C3FD5FFC /* NELO.app */,
+				85089AAA964342ACBDA06E55 /* NELOTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+
+		3CF92D32E5C5A22CDC3CB9A1 /* NELO */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 455997FE9F551E7131DAE761 /* Build configuration list for PBXNativeTarget "NELO" */;
+			buildPhases = (
+				CED1D8C2A711E64B3FA38062 /* Sources */,
+				E503B88588DB8CA2F5F9AD82 /* Frameworks */,
+				B90248296684F4B9D9A7FA70 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NELO;
+			productName = NELO;
+			productReference = 40426B70DAD31662C3FD5FFC /* NELO.app */;
+			productType = "com.apple.product-type.application";
+		};
+		956A38893B0ADC988E591F95 /* NELOTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 97E8AC1EAE8B59D58BE5CFFE /* Build configuration list for PBXNativeTarget "NELOTests" */;
+			buildPhases = (
+				5B4D7BF354F21CEB3461A8BA /* Sources */,
+				265B72C5D0F960412D3F2590 /* Frameworks */,
+				6035EFC1AD4C8711FFFD65B8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				43CB7F02FF376DAD785D4032 /* PBXTargetDependency */,
+			);
+			name = NELOTests;
+			productName = NELOTests;
+			productReference = 85089AAA964342ACBDA06E55 /* NELOTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					3CF92D32E5C5A22CDC3CB9A1 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					956A38893B0ADC988E591F95 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 3CF92D32E5C5A22CDC3CB9A1;
+					};
+				};
+			};
+			buildConfigurationList = 9E46753F7FB30AFEC4F4CD75 /* Build configuration list for PBXProject "NELO" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = fr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				fr,
+				Base,
+			);
+			mainGroup = 866C0985E67E4B39FCF4B411;
+			productRefGroup = 069145BC26A5B22B165A3EE0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3CF92D32E5C5A22CDC3CB9A1 /* NELO */,
+				956A38893B0ADC988E591F95 /* NELOTests */,
+			);
+		};
+
+		B90248296684F4B9D9A7FA70 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6035EFC1AD4C8711FFFD65B8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		CED1D8C2A711E64B3FA38062 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0108627834945BB8C24208DF /* NELOApp.swift in Sources */,
+				E471578A0ABC87BC38B5236F /* PanelBLE.swift in Sources */,
+				CAC0513F30EBB06C2B79EB8F /* BLEProtocol.swift in Sources */,
+				91D1F941505BECCDEA44007B /* Catalog.swift in Sources */,
+				D2BF782C7A00FEBC3677AF1A /* TFTPreview.swift in Sources */,
+				F64BEC5271FCB10D04794836 /* Design.swift in Sources */,
+				BFF4E574BCAE402608699D61 /* SmileyView.swift in Sources */,
+				949ECB304F70F27400D0C986 /* Store.swift in Sources */,
+				B73803094F693D288052DE1B /* Normalization.swift in Sources */,
+				26046812151D9783CD7E106D /* Similarity.swift in Sources */,
+				290F658AEAB4049D044EC3C7 /* Transcription.swift in Sources */,
+				3544D2C94A1CEC871DE9F9AF /* Components.swift in Sources */,
+				478AF624913A786EC36ACA1E /* HomeView.swift in Sources */,
+				62B967E18DCD97B5251BB9E4 /* MessagesView.swift in Sources */,
+				7102754B25D888539D8451D6 /* SettingsView.swift in Sources */,
+				213248B7A8E6276A71661DF8 /* SmileysView.swift in Sources */,
+				CB2BD09B39BA7B84E04E92B4 /* VoiceTextView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5B4D7BF354F21CEB3461A8BA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				88A4CD3B040004CFD149A08E /* LogicTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		43CB7F02FF376DAD785D4032 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3CF92D32E5C5A22CDC3CB9A1 /* NELO */;
+			targetProxy = B5347C70C81E62D5D019C8FB /* PBXContainerItemProxy */;
+		};
+		B5347C70C81E62D5D019C8FB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3CF92D32E5C5A22CDC3CB9A1;
+			remoteInfo = NELO;
+		};
+
+		E59047DDF7144BA57DB5F654 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		E35F8313DC47B3F7EA4D9B5A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		9EBE43D74F0F67CF014F5AFB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_ENTITLEMENTS = NELO/NELO.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NELO/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gpanu.nelo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		407960AF7377278B24F54182 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_ENTITLEMENTS = NELO/NELO.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NELO/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gpanu.nelo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		C1A229F2639383E8FC267F23 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gpanu.nelo.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NELO.app/NELO";
+			};
+			name = Debug;
+		};
+		49A8EEF200B8CEAC53A59405 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gpanu.nelo.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NELO.app/NELO";
+			};
+			name = Release;
+		};
+
+		9E46753F7FB30AFEC4F4CD75 /* Build configuration list for NELO */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E59047DDF7144BA57DB5F654 /* Debug */,
+				E35F8313DC47B3F7EA4D9B5A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		455997FE9F551E7131DAE761 /* Build configuration list for NELO */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9EBE43D74F0F67CF014F5AFB /* Debug */,
+				407960AF7377278B24F54182 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		97E8AC1EAE8B59D58BE5CFFE /* Build configuration list for NELOTests */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C1A229F2639383E8FC267F23 /* Debug */,
+				49A8EEF200B8CEAC53A59405 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}

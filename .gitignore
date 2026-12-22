@@ -1,0 +1,55 @@
+# NELO — .gitignore
+# Arduino / PlatformIO
+.pio/
+.vscode/
+*.elf
+*.bin
+*.hex
+*.map
+build/
+firmware/build/
+*.o
+*.a
+*.d
+# Xcode / iOS / Swift
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.ipa
+*.dSYM.zip
+*.dSYM
+Pods/
+.build/
+.swiftpm/
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+# Editors / tools
+.idea/
+*.swp
+*~
+__pycache__/
+*.pyc
+node_modules/
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileprovision
+*.cer
+credentials*
+*secret*
+id_rsa*

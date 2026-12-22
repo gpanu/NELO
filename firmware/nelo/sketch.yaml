@@ -1,0 +1,18 @@
+# NELO firmware - reproducible arduino-cli build profile.
+# Build from the repository root:
+#   arduino-cli compile --profile nelo firmware/nelo
+# (arduino-cli >= 1.0; this file must stay in the sketch folder.
+# The profile pins the platform and libraries below, downloading
+# them on first use. No default_profile on purpose: with one,
+# even an explicit --fqbn compile loads the profile platform.)
+profiles:
+  nelo:
+    fqbn: esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,CDCOnBoot=cdc,PartitionScheme=huge_app
+    platforms:
+      - platform: esp32:esp32 (3.3.13)
+        platform_index_url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+    libraries:
+      - NimBLE-Arduino (2.6.1)
+      - Adafruit BusIO (1.17.4)
+      - Adafruit GFX Library (1.13.0)
+      - Adafruit ST7735 and ST7789 Library (1.12.0)
